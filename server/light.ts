@@ -42,9 +42,12 @@ export default defineNitroPlugin((nitroApp) => {
     )
     // Inline handlers written for Vue (NuxtImg) have no use here and the policy refuses them.
     html.body = html.body.map((part) => part.replace(/ on(?:error|load)="[^"]*"/g, ''))
+  })
 
-    const page = [html.head, html.bodyPrepend, html.body, html.bodyAppend].flat().join('')
-    event.context.wiScriptHashes = [...page.matchAll(INLINE_SCRIPT)].map(
+  // On the finished page: another plugin can add its script after this one (the theme script).
+  nitroApp.hooks.hook('render:response', (response, { event }) => {
+    if (!getRouteRules(event).noScripts || typeof response.body !== 'string') return
+    event.context.wiScriptHashes = [...response.body.matchAll(INLINE_SCRIPT)].map(
       ([, code = '']) => `'sha256-${createHash('sha256').update(code).digest('base64')}'`,
     )
   })
