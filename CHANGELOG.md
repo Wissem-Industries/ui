@@ -4,6 +4,22 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-23
+
+### Added
+
+- Pages without Vue: a route with the Nuxt rule `noScripts` receives a script of about 2 KB that gives the theme button, the language menu, the navigation, the card halo and `v-reveal` the same behaviour. An application adds its own code with `wiLight.entry` and shows messages with `WLightToasts`. The hashes of the remaining inline scripts are available for a strict Content Security Policy.
+- Browser tests of the components on a page with Vue and on a page without it.
+
+### Changed
+
+- Only the styles of the components an application uses are sent, which removes about 14 KB of compressed CSS. A component reached by its name only must be listed with `ui.experimental.componentDetection`.
+- `WLocaleSelect` uses the menu of the browser (`popover`): it opens, closes and follows its links without JavaScript.
+
+### Fixed
+
+- The language menu shows the check mark of the current language again.
+
 ## [1.5.0] - 2026-11-18
 
 ### Added

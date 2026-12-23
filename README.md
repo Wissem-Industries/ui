@@ -62,6 +62,39 @@ Both cookies are written for the domain set in `WSM_COOKIE_DOMAIN` at build time
 | `WStatusPage`          | Full-page status screen: 404, 401, 403, 429, 500, 503, offline, coming soon.                                                                       |
 | `wi-enter`, `v-reveal` | Entrance and scroll reveal animations, disabled with reduced motion.                                                                               |
 
+### Pages without Vue
+
+A content page can keep its Nuxt rendering and receive a script of about 2 KB (compressed) instead of Vue. Turn it on page by page, then remove the rule to get Vue back:
+
+```ts
+export default defineNuxtConfig({
+  extends: ['@wissem-industries/ui'],
+  routeRules: { '/legal': { noScripts: true } },
+  // Optional: a script of your own, for what only your pages need.
+  wiLight: { entry: 'light/main.ts' },
+})
+```
+
+```ts
+// light/main.ts
+import { startLight, toast } from '@wissem-industries/ui/app/light'
+
+startLight()
+```
+
+The theme button, the language menu, the navigation, the card halo and `v-reveal` work the same on both kinds of page. Give `WLocaleSelect` a `to` link per language. These attributes replace the event handlers that Vue would have run:
+
+| Attribute                                                                                         | Effect                                                    |
+| ------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `data-wi-say`, `data-wi-text`                                                                     | Click: shows a message. The page needs `<WLightToasts />` |
+| `data-wi-filter="<list id>"` on a group, `data-value` on its buttons, `data-wi-item` on the items | Filters a list; the value `all` shows everything          |
+
+`event.context.wiScriptHashes` holds the hashes of the inline scripts left in the page, for a Content Security Policy without `unsafe-inline`.
+
+### Styles
+
+Only the styles of the components found in the templates are sent. A component reached by its name only (`h`, `resolveComponent`) must be listed in the application: `ui: { experimental: { componentDetection: ['Modal'] } }`.
+
 ### Application components
 
 Building blocks of the private applications (Stages, Housing): same header, figures, filters, pills and detail sections everywhere. They carry no business rule; texts come from props, built-in labels follow the language of the status screens.

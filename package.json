@@ -2,7 +2,7 @@
   "name": "@wissem-industries/ui",
   "description": "Shared design system for the wissem.pro applications, published as a Nuxt layer.",
   "type": "module",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "license": "MIT",
   "author": {
     "name": "Wissem's Industries",
@@ -26,7 +26,9 @@
   "main": "./nuxt.config.ts",
   "files": [
     "app",
+    "modules",
     "public",
+    "server",
     "nuxt.config.ts",
     "README.md",
     "LICENSE"
@@ -47,6 +49,7 @@
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "typecheck": "node ./node_modules/nuxt/bin/nuxt.mjs typecheck .playground --checker=golar",
+    "test:e2e": "playwright test",
     "pack:check": "bun pm pack --dry-run",
     "release": "bun scripts/release.mjs",
     "check": "bun run lint && bun run typecheck && bun run build && bun run pack:check",
@@ -65,6 +68,7 @@
   "devDependencies": {
     "@biomejs/biome": "^2.6.8",
     "@golar/vue": "0.1.11",
+    "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.6",
     "golar": "0.1.11",
     "nuxt": "^4.6.4",

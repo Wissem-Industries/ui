@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { placeNavIndicator } from '../light/behaviors'
+
 export interface WNavbarItem {
   label: string
   to: string
@@ -32,15 +34,7 @@ function isActive(item: WNavbarItem) {
 }
 
 function placeIndicator() {
-  const element = list.value
-  if (!element) return
-  const active = element.querySelector<HTMLElement>('[aria-current="page"]')
-  element.style.setProperty('--wi-nav-w', active ? `${active.offsetWidth}px` : '0px')
-  element.style.setProperty('--wi-nav-x', active ? `${active.offsetLeft}px` : '0px')
-  element.dataset.empty = active ? 'false' : 'true'
-  if (active && element.scrollWidth > element.clientWidth) {
-    element.scrollTo({ left: active.offsetLeft - (element.clientWidth - active.offsetWidth) / 2 })
-  }
+  if (list.value) placeNavIndicator(list.value)
 }
 
 let observer: ResizeObserver | undefined

@@ -14,3 +14,9 @@ steps:
     commands:
       - apk add --no-cache nodejs
       - bun run check
+
+  - name: e2e
+    image: mcr.microsoft.com/playwright:v1.65.1-noble
+    commands:
+      - npm install --global bun@1.4.4
+      - bun run test:e2e
