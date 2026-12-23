@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.6.2] - 2026-12-23
+
+### Fixed
+
+- On a page without Vue, the script that applies the theme before the first paint is always in the list of allowed scripts. Depending on the order of the modules, a strict policy could block it, and a dark theme started light.
+
 ## [1.6.1] - 2026-12-23
 
 ### Fixed
