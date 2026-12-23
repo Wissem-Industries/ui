@@ -14,7 +14,9 @@ const all = (selector: string, from: ParentNode = document) => [
 
 function setCookie(name: string, value: string): void {
   const parts = [`${name}=${value}`, 'path=/', `max-age=${YEAR_S}`, 'samesite=lax']
-  if (__WI_COOKIE_DOMAIN__) parts.push(`domain=${__WI_COOKIE_DOMAIN__}`)
+  // The tests and a local preview run a release build on another host, which would refuse the domain.
+  const domain = __WI_COOKIE_DOMAIN__.replace(/^\./, '')
+  if (domain && `.${location.hostname}`.endsWith(`.${domain}`)) parts.push(`domain=.${domain}`)
   if (location.protocol === 'https:') parts.push('secure')
   // biome-ignore lint/suspicious/noDocumentCookie: the Cookie Store API is missing in Safari
   document.cookie = parts.join(';')
