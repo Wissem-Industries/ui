@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-23
+
+### Fixed
+
+- On a page without Vue, the language and theme choices are remembered when a release build is served outside its cookie domain, as in tests and local previews.
+
 ## [1.6.0] - 2026-12-23
 
 ### Added
