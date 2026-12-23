@@ -22,6 +22,8 @@ updates:
     cooldown:
       default-days: 7
     ignore:
+      # Goes with the image of the browser tests in .woodpecker/check.yml.
+      - dependency-name: "@playwright/test"
       - dependency-name: "*"
         update-types:
           - version-update:semver-major

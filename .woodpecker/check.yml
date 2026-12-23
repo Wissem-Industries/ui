@@ -15,8 +15,9 @@ steps:
       - apk add --no-cache nodejs
       - bun run check
 
+  # The image carries the browsers of one Playwright version: the one of bun.lock.
   - name: e2e
-    image: mcr.microsoft.com/playwright:v1.65.1-noble
+    image: mcr.microsoft.com/playwright:v1.66.1-noble
     commands:
       - npm install --global bun@1.4.4
       - bun run test:e2e
