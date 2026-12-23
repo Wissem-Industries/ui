@@ -5,6 +5,7 @@ const items = [
   { label: 'Components', to: '/components', icon: 'i-ri-layout-grid-line' },
   { label: 'Application', to: '/application', icon: 'i-ri-apps-2-line' },
   { label: 'Status', to: '/status', icon: 'i-ri-error-warning-line' },
+  { label: 'Light', to: '/light', icon: 'i-ri-flashlight-line' },
 ]
 
 const locales = [

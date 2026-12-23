@@ -21,6 +21,9 @@ const sharedLocale: Record<string, unknown> = {
 export default defineNuxtConfig({
   compatibilityDate: '2026-09-19',
   modules: ['@nuxt/ui'],
+  // Only the styles of the components an application uses are sent. One reached by name only
+  // (`resolveComponent`, `h`) goes in this list instead of `true`, in the application.
+  ui: { experimental: { componentDetection: true } },
   colorMode: {
     storage: 'cookie',
     storageKey: 'wsm_theme',

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { moveHalo } from '../light/behaviors'
+
 defineOptions({ inheritAttrs: false })
 
 // Static card: a violet halo follows the pointer. Interactive card (it leads somewhere or
@@ -19,11 +21,7 @@ const props = withDefaults(
 const showHalo = computed(() => props.halo && !props.interactive)
 
 function updateHalo(event: PointerEvent) {
-  if (!showHalo.value) return
-  const element = event.currentTarget as HTMLElement
-  const bounds = element.getBoundingClientRect()
-  element.style.setProperty('--wi-glass-x', `${event.clientX - bounds.left}px`)
-  element.style.setProperty('--wi-glass-y', `${event.clientY - bounds.top}px`)
+  if (showHalo.value) moveHalo(event.currentTarget as HTMLElement, event)
 }
 </script>
 

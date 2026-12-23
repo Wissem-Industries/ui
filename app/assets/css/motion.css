@@ -66,6 +66,13 @@
   }
 }
 
+/* Between two pages without Vue the browser runs the transition itself. */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
 ::view-transition-old(root) {
   animation: wi-page-out var(--wi-duration-fast) var(--wi-ease-standard) both;
 }
