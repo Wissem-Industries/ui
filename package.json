@@ -2,7 +2,7 @@
   "name": "@wissem-industries/ui",
   "description": "Shared design system for the wissem.pro applications, published as a Nuxt layer.",
   "type": "module",
-  "version": "1.6.2",
+  "version": "1.7.0",
   "license": "MIT",
   "author": {
     "name": "Wissem's Industries",
@@ -29,6 +29,7 @@
     "modules",
     "public",
     "server",
+    "testing",
     "nuxt.config.ts",
     "README.md",
     "LICENSE"
@@ -65,11 +66,24 @@
     "@nuxt/ui": "^4.13.3",
     "tailwindcss": "^4.3.5"
   },
+  "peerDependencies": {
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.65.0"
+  },
+  "peerDependenciesMeta": {
+    "axe-core": {
+      "optional": true
+    },
+    "playwright-core": {
+      "optional": true
+    }
+  },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
     "@golar/vue": "0.1.11",
     "@playwright/test": "1.66.1",
     "@types/node": "^26.6.12",
+    "axe-core": "^4.14.1",
     "golar": "0.1.11",
     "nuxt": "^4.7.1",
     "typescript": "^7.0.2",

@@ -4,6 +4,26 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-24
+
+### Security
+
+- The server refuses a request body over 1 MB without reading it. Nitro kept every body in memory, up to 128 MB each and before any route could check its size: eight requests of 100 MB took a site from 52 MB to 985 MB, and it now stays at 47 MB. An application that receives larger files raises `runtimeConfig.wiMaxBodyBytes`.
+
+### Added
+
+- `testing/page.js`, a page check shared by the applications: `inspectPage` opens a page and lists script errors, failed or outside requests, serious accessibility violations and a page wider than the screen. `visitors` gives the two readers to try, a wide light screen and a small dark phone. The playground goes through it on every page.
+
+### Changed
+
+- In the light theme, the status colours use deeper shades: 800 for success and warning, 700 for error, info and secondary. Violet labels on a violet tint take shade 800, or 300 in the dark theme. Texts, badges, alerts and view switches now reach a 4.5:1 contrast.
+- The description of an alert is as visible as its title.
+
+### Fixed
+
+- `WPageHeader` moves its actions under the text and `WSegmented` scrolls inside its own width when the screen is too narrow. Neither makes the page wider than a phone any more.
+- Icons never come from an outside service, and those of the status screens travel with the scripts: an error page shows its icon even when the server no longer answers.
+
 ## [1.6.2] - 2026-12-23
 
 ### Fixed
