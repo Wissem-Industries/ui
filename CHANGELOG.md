@@ -4,6 +4,19 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-24
+
+### Changed
+
+- Placeholders reach a 4.5:1 contrast. They follow `--ui-text-dimmed`, as the icons inside fields do.
+
+### Fixed
+
+- The edge of text fields, lists, boxes and switches can be seen, at 3:1 or more in both themes (`--wi-field-edge`). A field had no edge, only a background at 1.02:1 from the page, and a switch turned off showed no thumb. The fields use the `outline` variant again.
+- In a window whose content scrolls, the title and the buttons keep their space: the header lost up to a quarter of its height on a phone.
+- On a phone, messages appear above the action bar of the page (`WActionBar`). They covered its buttons for five seconds, and the next action could not be pressed. The bar keeps to the edge of the screen in a spaced list of blocks.
+- A link to a block of a page (`WSection`) brings it right under the navigation, no longer 96 px lower: the page and the block both kept that space.
+
 ## [1.7.0] - 2026-12-24
 
 ### Security
@@ -18,15 +31,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - In the light theme, the status colours use deeper shades: 800 for success and warning, 700 for error, info and secondary. Violet labels on a violet tint take shade 800, or 300 in the dark theme. Texts, badges, alerts and view switches now reach a 4.5:1 contrast.
 - The description of an alert is as visible as its title.
-- Placeholders reach a 4.5:1 contrast. They follow `--ui-text-dimmed`, as the icons inside fields do.
 
 ### Fixed
 
-- The edge of text fields, lists, boxes and switches can be seen, at 3:1 or more in both themes (`--wi-field-edge`). A field had no edge, only a background at 1.02:1 from the page, and a switch turned off showed no thumb. The fields use the `outline` variant again.
-- In a window whose content scrolls, the title and the buttons keep their space: the header lost up to a quarter of its height on a phone.
 - `WPageHeader` moves its actions under the text and `WSegmented` scrolls inside its own width when the screen is too narrow. Neither makes the page wider than a phone any more.
-- On a phone, messages appear above the action bar of the page (`WActionBar`). They covered its buttons for five seconds, and the next action could not be pressed. The bar keeps to the edge of the screen in a spaced list of blocks.
-- A link to a block of a page (`WSection`) brings it right under the navigation, no longer 96 px lower: the page and the block both kept that space.
 - Icons never come from an outside service, and those of the status screens travel with the scripts: an error page shows its icon even when the server no longer answers.
 
 ## [1.6.2] - 2026-12-23
