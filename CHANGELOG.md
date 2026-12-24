@@ -6,7 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
-- Accessibility tests of every page of the playground, in both themes, with a check that each page fits on a phone and calls no outside service.
+- `testing/page.ts`, a page check shared by the applications: `inspectPage` opens a page and lists script errors, failed or outside requests, serious accessibility violations and a page wider than the screen. `visitors` gives the two readers to try, a wide light screen and a small dark phone. The playground goes through it on every page.
 
 ### Changed
 

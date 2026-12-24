@@ -101,7 +101,7 @@ Building blocks of the private applications (Stages, Housing): same header, figu
 
 | Component     | Purpose                                                                                                                  |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `WPageHeader` | Eyebrow, title, description and actions on the right.                                                                    |
+| `WPageHeader` | Eyebrow, title, description and actions on the right, or under the text when the screen is narrow.                       |
 | `WStatTiles`  | Row of key figures; a tile with `to` is a link to the matching list, a zero value is dimmed.                             |
 | `WFilterBar`  | Search field, folding panel of filters with a counter of active filters, reset button. `leading` slot for a view switch. |
 | `WSegmented`  | Switch between two to four views of a list (`v-model`).                                                                  |
@@ -131,6 +131,20 @@ Four accent palettes ship with the layer and can be switched at runtime through 
 For buttons, `color="secondary"` always renders the primary `subtle` style, regardless of the requested variant. It follows the current primary accent instead of introducing another color. Use `variant="subtle"` with the default color for the same appearance.
 
 Tokens live in `app/assets/css/tokens.css` (surfaces, radii, durations, easings) and are not redefined by applications. Floating layers (menus, popovers, dialogs, toasts) use the `wi-glass` material, which turns opaque with reduced transparency, higher contrast or without `backdrop-filter`. Keep it off repeated list items.
+
+### Page check
+
+`testing/page.ts` opens a page like two visitors, on a wide light screen and on a small dark phone, and lists what they would trip over: script errors, failed or outside requests, serious accessibility violations, a page wider than the screen, no main heading. It needs `axe-core` and Playwright as development dependencies.
+
+```ts
+import { expect, test } from '@playwright/test'
+import { inspectPage, visitors } from '@wissem-industries/ui/testing/page'
+
+test('the contact page reads well on a phone', async ({ browser }) => {
+  const context = await browser.newContext(visitors.phone)
+  expect(await inspectPage(await context.newPage(), '/contact')).toEqual([])
+})
+```
 
 ## Development
 
