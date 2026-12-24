@@ -23,6 +23,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Fixed
 
 - The edge of text fields, lists, boxes and switches can be seen, at 3:1 or more in both themes (`--wi-field-edge`). A field had no edge, only a background at 1.02:1 from the page, and a switch turned off showed no thumb. The fields use the `outline` variant again.
+- In a window whose content scrolls, the title and the buttons keep their space: the header lost up to a quarter of its height on a phone.
 - `WPageHeader` moves its actions under the text and `WSegmented` scrolls inside its own width when the screen is too narrow. Neither makes the page wider than a phone any more.
 - On a phone, messages appear above the action bar of the page (`WActionBar`). They covered its buttons for five seconds, and the next action could not be pressed. The bar keeps to the edge of the screen in a spaced list of blocks.
 - Icons never come from an outside service, and those of the status screens travel with the scripts: an error page shows its icon even when the server no longer answers.

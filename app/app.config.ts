@@ -10,6 +10,9 @@ const violetLabel = 'text-primary-800 dark:text-primary-300'
 // Text fields: an edge that a visitor can see on every surface (tokens.css).
 const field = { variants: { variant: { outline: 'ring-(--wi-field-edge)' } } }
 
+// Window: a long form scrolls between the title and the buttons without squeezing them.
+const glassWindow = { content: 'wi-glass wi-glass--thick', header: 'shrink-0', footer: 'shrink-0' }
+
 export default defineAppConfig({
   ui: {
     colors: {
@@ -183,16 +186,8 @@ export default defineAppConfig({
           'wi-glass wi-glass--clear rounded-lg data-[state=delayed-open]:animate-[wi-glass-in_220ms_var(--wi-ease-spring)] data-[state=closed]:animate-[wi-glass-out_100ms_var(--wi-ease-standard)]',
       },
     },
-    modal: {
-      slots: {
-        content: 'wi-glass wi-glass--thick',
-      },
-    },
-    slideover: {
-      slots: {
-        content: 'wi-glass wi-glass--thick',
-      },
-    },
+    modal: { slots: glassWindow },
+    slideover: { slots: glassWindow },
     drawer: {
       slots: {
         content: 'wi-glass wi-glass--thick',

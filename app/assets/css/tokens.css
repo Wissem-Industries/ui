@@ -177,7 +177,7 @@
   --ui-text-highlighted: var(--ui-color-neutral-950);
   /* Also the colour of placeholders: 4.5:1 inside a field. */
   --ui-text-dimmed: var(--ui-color-neutral-500);
-  /* Edge of a field or of an unticked box: 3:1 on the page and on a card. */
+  /* Edge of a field or of an unticked box: 3:1 on the page, on a card and on thick glass. */
   --wi-field-edge: color-mix(
     in oklab,
     var(--ui-color-neutral-400) 40%,
@@ -204,9 +204,5 @@
     var(--ui-color-neutral-400) 20%,
     var(--ui-color-neutral-500)
   );
-  --wi-field-edge: color-mix(
-    in oklab,
-    var(--ui-color-neutral-500) 70%,
-    var(--ui-color-neutral-600)
-  );
+  --wi-field-edge: var(--ui-color-neutral-500);
 }
