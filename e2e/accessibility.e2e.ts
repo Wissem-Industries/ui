@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { inspectPage, visitors } from '../testing/page'
+import { inspectPage, visitors } from '../testing/page.js'
 
 for (const path of ['/', '/application', '/components', '/glass', '/light', '/status'])
   for (const [visitor, options] of Object.entries(visitors))

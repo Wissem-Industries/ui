@@ -39,6 +39,10 @@ export default defineNuxtConfig({
     cookieAttrs: { path: '/', maxAge: oneYear, sameSite: 'lax', domain: cookieDomain },
   },
   ...sharedLocale,
+  runtimeConfig: {
+    // Largest request body, in bytes: enough for a form. An application that receives files raises it.
+    wiMaxBodyBytes: 1024 * 1024,
+  },
   // Fades between pages; skipped with prefers-reduced-motion.
   experimental: { viewTransition: true },
   app: {

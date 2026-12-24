@@ -132,13 +132,21 @@ For buttons, `color="secondary"` always renders the primary `subtle` style, rega
 
 Tokens live in `app/assets/css/tokens.css` (surfaces, radii, durations, easings) and are not redefined by applications. Floating layers (menus, popovers, dialogs, toasts) use the `wi-glass` material, which turns opaque with reduced transparency, higher contrast or without `backdrop-filter`. Keep it off repeated list items.
 
+### Request size
+
+On the Bun server, a request body over 1 MB is answered with a 413 before it is read. An application that receives files sets its own limit in `nuxt.config.ts`:
+
+```ts
+runtimeConfig: { wiMaxBodyBytes: 5 * 1024 * 1024 }
+```
+
 ### Page check
 
-`testing/page.ts` opens a page like two visitors, on a wide light screen and on a small dark phone, and lists what they would trip over: script errors, failed or outside requests, serious accessibility violations, a page wider than the screen, no main heading. It needs `axe-core` and Playwright as development dependencies.
+`testing/page.js` opens a page like two visitors, on a wide light screen and on a small dark phone, and lists what they would trip over: script errors, failed or outside requests, serious accessibility violations, a page wider than the screen, no main heading. It needs `axe-core` and Playwright as development dependencies.
 
 ```ts
 import { expect, test } from '@playwright/test'
-import { inspectPage, visitors } from '@wissem-industries/ui/testing/page'
+import { inspectPage, visitors } from '@wissem-industries/ui/testing/page.js'
 
 test('the contact page reads well on a phone', async ({ browser }) => {
   const context = await browser.newContext(visitors.phone)

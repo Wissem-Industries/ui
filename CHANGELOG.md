@@ -4,9 +4,15 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-24
+
+### Security
+
+- The server refuses a request body over 1 MB without reading it. Nitro kept every body in memory, up to 128 MB each and before any route could check its size: eight requests of 100 MB took a site from 52 MB to 985 MB, and it now stays at 47 MB. An application that receives larger files raises `runtimeConfig.wiMaxBodyBytes`.
+
 ### Added
 
-- `testing/page.ts`, a page check shared by the applications: `inspectPage` opens a page and lists script errors, failed or outside requests, serious accessibility violations and a page wider than the screen. `visitors` gives the two readers to try, a wide light screen and a small dark phone. The playground goes through it on every page.
+- `testing/page.js`, a page check shared by the applications: `inspectPage` opens a page and lists script errors, failed or outside requests, serious accessibility violations and a page wider than the screen. `visitors` gives the two readers to try, a wide light screen and a small dark phone. The playground goes through it on every page.
 
 ### Changed
 
