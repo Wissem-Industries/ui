@@ -14,7 +14,8 @@ export interface WAction {
 
 /**
  * Main actions of a detail page: a floating bar within thumb reach on phones, an inline row
- * from `md`. Keep it to three or four actions; leave room under the page for the bar.
+ * from `md`. Keep it to three or four actions; leave room under the page for the bar, and keep it
+ * out of glass blocks (`WSection`), whose blur would hold it in place of the screen.
  */
 defineProps<{ actions: WAction[]; label: string }>()
 </script>
@@ -23,7 +24,7 @@ defineProps<{ actions: WAction[]; label: string }>()
   <div
     role="group"
     :aria-label="label"
-    class="wi-glass fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 flex gap-2 rounded-2xl p-2 md:hidden"
+    class="wi-action-bar wi-glass fixed inset-x-3 m-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 flex gap-2 rounded-2xl p-2 md:hidden"
   >
     <UButton
       v-for="a in actions"

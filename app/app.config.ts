@@ -232,6 +232,11 @@ export default defineAppConfig({
         root: 'wi-glass rounded-xl',
       },
     },
+    toaster: {
+      slots: {
+        viewport: 'wi-toasts',
+      },
+    },
     card: {
       slots: {
         root: 'rounded-xl ring-default/70 shadow-sm',

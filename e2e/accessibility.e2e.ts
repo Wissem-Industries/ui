@@ -17,6 +17,15 @@ test('a view switch wider than the screen shows its current view', async ({ page
   await expect(group.getByRole('button', { name: 'All', exact: true })).not.toBeInViewport()
 })
 
+test('a message leaves the action bar of a phone within reach', async ({ page }) => {
+  await page.setViewportSize(visitors.phone.viewport)
+  await page.goto('/application', { waitUntil: 'networkidle' })
+  await page.getByRole('button', { name: 'Keep' }).click()
+  await expect(page.getByText('Kept', { exact: true })).toBeInViewport({ ratio: 1 })
+  // A trial click fails when something else would receive it.
+  await page.getByRole('button', { name: 'Discard' }).click({ trial: true, timeout: 2000 })
+})
+
 test('the status screens bring their icons with them', async ({ page }) => {
   const icons: string[] = []
   await page.goto('/status', { waitUntil: 'networkidle' })

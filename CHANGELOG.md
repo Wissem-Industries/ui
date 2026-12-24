@@ -22,6 +22,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Fixed
 
 - `WPageHeader` moves its actions under the text and `WSegmented` scrolls inside its own width when the screen is too narrow. Neither makes the page wider than a phone any more.
+- On a phone, messages appear above the action bar of the page (`WActionBar`). They covered its buttons for five seconds, and the next action could not be pressed. The bar keeps to the edge of the screen in a spaced list of blocks.
 - Icons never come from an outside service, and those of the status screens travel with the scripts: an error page shows its icon even when the server no longer answers.
 
 ## [1.6.2] - 2026-12-23
