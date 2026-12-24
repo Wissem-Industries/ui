@@ -137,7 +137,9 @@ Tokens live in `app/assets/css/tokens.css` (surfaces, radii, durations, easings)
 On the Bun server, a request body over 1 MB is answered with a 413 before it is read. An application that receives files sets its own limit in `nuxt.config.ts`:
 
 ```ts
-runtimeConfig: { wiMaxBodyBytes: 5 * 1024 * 1024 }
+runtimeConfig: {
+  wiMaxBodyBytes: 5 * 1024 * 1024
+}
 ```
 
 ### Page check
