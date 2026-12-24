@@ -5,7 +5,7 @@ export type WTone = 'primary' | 'success' | 'warning' | 'error' | 'info' | 'neut
  * them, with at least 4.5:1 text contrast in light and dark mode.
  */
 export const wiToneSurface: Record<WTone, string> = {
-  primary: 'bg-primary/10 text-primary ring-primary/25',
+  primary: 'bg-primary/10 text-primary-800 ring-primary/25 dark:text-primary-300',
   success:
     'bg-green-600/10 text-green-800 ring-green-700/25 dark:bg-green-400/10 dark:text-green-300 dark:ring-green-400/25',
   warning:

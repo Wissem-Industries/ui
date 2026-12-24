@@ -3,6 +3,11 @@ import type { WAction } from '../../../app/components/WActionBar.vue'
 import type { WTone } from '../../../app/utils/wi-app'
 
 const view = ref('todo')
+const group = ref('closed')
+const groups = ['All', 'To sort', 'In progress', 'Sent', 'Interview', 'Closed'].map((label) => ({
+  label,
+  value: label.toLowerCase().replace(' ', '-'),
+}))
 const search = ref('')
 const open = ref(false)
 const sort = ref('score')
@@ -51,6 +56,14 @@ const actions: WAction[] = [
       <UButton icon="i-ri-refresh-line" color="neutral" variant="outline" label="Refresh" />
     </WPageHeader>
 
+    <WPageHeader title="Several actions" description="They move under the text on a narrow screen.">
+      <UButton icon="i-ri-add-line" label="New application" />
+      <UButton icon="i-ri-upload-2-line" color="neutral" variant="outline" label="Import a file" />
+      <UButton icon="i-ri-download-2-line" color="neutral" variant="outline" label="Export the list" />
+    </WPageHeader>
+
+    <WSegmented v-model="group" label="Status" :items="groups" />
+
     <WStatTiles :items="tiles" label="To do" />
 
     <WFilterBar v-model:search="search" v-model:open="open" placeholder="Title, employer, city" :active="sort === 'score' ? 0 : 1" @reset="sort = 'score'; search = ''">
@@ -81,6 +94,18 @@ const actions: WAction[] = [
       <WPill v-for="t in tones" :key="t" :label="t" :tone="t" />
       <WPill label="With icon" tone="success" icon="i-ri-check-double-line" />
       <WPill label="Quiet" quiet />
+    </div>
+
+    <div class="grid gap-3 lg:grid-cols-2">
+      <UAlert
+        v-for="t in tones"
+        :key="t"
+        :color="t"
+        variant="subtle"
+        icon="i-ri-information-line"
+        :title="`Alert, ${t}`"
+        description="The description keeps the contrast of the title."
+      />
     </div>
 
     <div class="grid gap-6 lg:grid-cols-2">

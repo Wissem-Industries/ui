@@ -49,7 +49,7 @@ const colors = ['primary', 'secondary', 'success', 'info', 'warning', 'error', '
           :class="surface.class"
         >
           <p class="text-sm font-medium text-highlighted">{{ surface.label }}</p>
-          <p class="font-mono text-xs text-muted">{{ surface.token }}</p>
+          <p class="font-mono text-xs text-toned">{{ surface.token }}</p>
         </div>
       </div>
       <UCard>

@@ -4,6 +4,20 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- Accessibility tests of every page of the playground, in both themes, with a check that each page fits on a phone and calls no outside service.
+
+### Changed
+
+- In the light theme, the status colours use deeper shades: 800 for success and warning, 700 for error, info and secondary. Violet labels on a violet tint take shade 800, or 300 in the dark theme. Texts, badges, alerts and view switches now reach a 4.5:1 contrast.
+- The description of an alert is as visible as its title.
+
+### Fixed
+
+- `WPageHeader` moves its actions under the text and `WSegmented` scrolls inside its own width when the screen is too narrow. Neither makes the page wider than a phone any more.
+- Icons never come from an outside service, and those of the status screens travel with the scripts: an error page shows its icon even when the server no longer answers.
+
 ## [1.6.2] - 2026-12-23
 
 ### Fixed

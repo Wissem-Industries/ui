@@ -4,6 +4,9 @@ const glassPanel = 'wi-glass rounded-xl'
 const glassEnter =
   'data-[state=open]:animate-[wi-glass-in_260ms_var(--wi-ease-spring)] data-[state=closed]:animate-[wi-glass-out_120ms_var(--wi-ease-standard)]'
 
+// Violet label on a violet tint: the shades of the buttons, for a 4.5:1 contrast.
+const violetLabel = 'text-primary-800 dark:text-primary-300'
+
 export default defineAppConfig({
   ui: {
     colors: {
@@ -77,6 +80,14 @@ export default defineAppConfig({
         variant: 'subtle',
       },
     },
+    alert: {
+      slots: {
+        description: 'opacity-100',
+      },
+      compoundVariants: [
+        { color: 'primary', variant: ['soft', 'subtle'], class: { root: violetLabel } },
+      ],
+    },
     badge: {
       compoundVariants: [
         {
@@ -84,6 +95,7 @@ export default defineAppConfig({
           variant: 'solid',
           class: 'wi-control-on',
         },
+        { color: 'primary', variant: ['soft', 'subtle'], class: violetLabel },
       ],
       slots: {
         base: 'rounded-full',
@@ -100,7 +112,8 @@ export default defineAppConfig({
           variant: 'pill',
           class: {
             indicator: 'wi-control-on',
-            trigger: 'data-[state=active]:text-primary',
+            trigger:
+              'data-[state=active]:text-primary-800 dark:data-[state=active]:text-primary-300',
           },
         },
       ],

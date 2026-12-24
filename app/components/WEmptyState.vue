@@ -22,7 +22,7 @@ withDefaults(
       <UIcon :name="icon" class="size-6" aria-hidden="true" />
     </span>
     <h2 class="text-base font-semibold text-highlighted">{{ title }}</h2>
-    <p v-if="description" class="mt-1 max-w-sm text-pretty text-sm leading-6 text-muted">{{ description }}</p>
+    <p v-if="description" class="mt-1 max-w-sm text-pretty text-sm leading-6" :class="error ? 'text-toned' : 'text-muted'">{{ description }}</p>
     <div v-if="$slots.default" class="mt-5 flex flex-wrap justify-center gap-2">
       <slot />
     </div>
