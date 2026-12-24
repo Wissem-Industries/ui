@@ -122,6 +122,13 @@
   background: linear-gradient(90deg, var(--ui-color-primary-300), var(--ui-color-primary-600));
 }
 
+/* On a phone, messages are shown above the action bar of the page, not over its buttons. */
+@media (width < 48rem) {
+  :root:has(.wi-action-bar) .wi-toasts {
+    bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + 4.25rem);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .wi-button,
   .wi-stat-link {

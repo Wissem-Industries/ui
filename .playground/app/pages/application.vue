@@ -26,6 +26,7 @@ const tiles = [
   { label: 'Sources down', value: 1, tone: 'error' as const, hint: 'Since 10 min' },
 ]
 
+const toast = useToast()
 const actions: WAction[] = [
   {
     key: 'keep',
@@ -33,7 +34,7 @@ const actions: WAction[] = [
     icon: 'i-ri-check-line',
     color: 'primary',
     variant: 'solid',
-    onClick: () => {},
+    onClick: () => toast.add({ title: 'Kept', icon: 'i-ri-check-line', color: 'neutral' }),
   },
   {
     key: 'discard',
@@ -108,15 +109,14 @@ const actions: WAction[] = [
       />
     </div>
 
+    <WActionBar :actions="actions" label="Actions" />
+
     <div class="grid gap-6 lg:grid-cols-2">
       <WSection id="demo-section" title="Section" icon="i-ri-file-text-line">
         <template #action>
           <UButton label="Edit" size="xs" color="neutral" variant="ghost" />
         </template>
         <p class="text-sm text-muted">Block of a detail page.</p>
-        <div class="mt-5 border-t border-default/70 pt-5">
-          <WActionBar :actions="actions" label="Actions" />
-        </div>
       </WSection>
       <div class="space-y-6">
         <WEmptyState icon="i-ri-checkbox-circle-line" title="All sorted" description="New items appear here after each collection." />
