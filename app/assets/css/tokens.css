@@ -155,7 +155,7 @@
 /*
  * Surfaces, from the page outwards:
  *   bg           the page
- *   bg-muted     recessed areas (inputs, code, table headers)
+ *   bg-muted     recessed areas (code, table headers)
  *   bg-elevated  cards and panels, visibly above the page
  *   bg-accented  hover and selected states
  */
@@ -175,6 +175,14 @@
   --ui-bg-accented: var(--ui-color-neutral-200);
   --ui-text: var(--ui-color-neutral-900);
   --ui-text-highlighted: var(--ui-color-neutral-950);
+  /* Also the colour of placeholders: 4.5:1 inside a field. */
+  --ui-text-dimmed: var(--ui-color-neutral-500);
+  /* Edge of a field or of an unticked box: 3:1 on the page, on a card and on thick glass. */
+  --wi-field-edge: color-mix(
+    in oklab,
+    var(--ui-color-neutral-400) 40%,
+    var(--ui-color-neutral-500)
+  );
 }
 
 .dark {
@@ -191,4 +199,10 @@
   --ui-bg-accented: var(--ui-color-neutral-800);
   --ui-text: var(--ui-color-neutral-100);
   --ui-text-highlighted: var(--ui-color-neutral-50);
+  --ui-text-dimmed: color-mix(
+    in oklab,
+    var(--ui-color-neutral-400) 20%,
+    var(--ui-color-neutral-500)
+  );
+  --wi-field-edge: var(--ui-color-neutral-500);
 }

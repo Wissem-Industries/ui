@@ -79,15 +79,19 @@
   background: var(--ui-primary);
 }
 
-/* Switch: a glass track, tinted when on, with a light thumb that glows. */
+/* Switch: a glass track with a grey thumb; on, a tinted track with a light thumb that glows. */
 .wi-switch[data-state="unchecked"] {
   background: color-mix(in oklab, var(--ui-text) 8%, transparent);
-  box-shadow: inset 0 0 0 1px var(--ui-border-accented);
+  box-shadow: inset 0 0 0 1px var(--wi-field-edge);
 }
 
 .wi-switch[data-state="checked"] {
   background: color-mix(in oklab, var(--ui-primary) 32%, transparent);
   box-shadow: inset 0 0 0 1.5px var(--ui-primary);
+}
+
+.wi-switch-thumb[data-state="unchecked"] {
+  background: var(--wi-field-edge);
 }
 
 .wi-switch-thumb[data-state="checked"] {

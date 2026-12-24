@@ -7,6 +7,12 @@ const glassEnter =
 // Violet label on a violet tint: the shades of the buttons, for a 4.5:1 contrast.
 const violetLabel = 'text-primary-800 dark:text-primary-300'
 
+// Text fields: an edge that a visitor can see on every surface (tokens.css).
+const field = { variants: { variant: { outline: 'ring-(--wi-field-edge)' } } }
+
+// Window: a long form scrolls between the title and the buttons without squeezing them.
+const glassWindow = { content: 'wi-glass wi-glass--thick', header: 'shrink-0', footer: 'shrink-0' }
+
 export default defineAppConfig({
   ui: {
     colors: {
@@ -119,9 +125,11 @@ export default defineAppConfig({
       ],
     },
     checkbox: {
+      slots: { base: 'ring-(--wi-field-edge)' },
       variants: { color: { primary: { indicator: 'wi-control-on' } } },
     },
     radioGroup: {
+      slots: { base: 'ring-(--wi-field-edge)' },
       variants: { color: { primary: { indicator: 'wi-radio-on' } } },
     },
     switch: {
@@ -130,41 +138,13 @@ export default defineAppConfig({
     progress: {
       variants: { color: { primary: { indicator: 'wi-progress' } } },
     },
-    input: {
-      defaultVariants: {
-        variant: 'soft',
-      },
-    },
-    textarea: {
-      defaultVariants: {
-        variant: 'soft',
-      },
-    },
-    inputNumber: {
-      defaultVariants: {
-        variant: 'soft',
-      },
-    },
-    inputTags: {
-      defaultVariants: {
-        variant: 'soft',
-      },
-    },
-    inputDate: {
-      defaultVariants: {
-        variant: 'soft',
-      },
-    },
-    inputTime: {
-      defaultVariants: {
-        variant: 'soft',
-      },
-    },
-    pinInput: {
-      defaultVariants: {
-        variant: 'soft',
-      },
-    },
+    input: field,
+    textarea: field,
+    inputNumber: field,
+    inputTags: field,
+    inputDate: field,
+    inputTime: field,
+    pinInput: field,
     dropdownMenu: {
       slots: {
         content: `${glassPanel} ${glassEnter}`,
@@ -183,27 +163,21 @@ export default defineAppConfig({
       },
     },
     select: {
+      ...field,
       slots: {
         content: `${glassPanel} ${glassEnter}`,
-      },
-      defaultVariants: {
-        variant: 'soft',
       },
     },
     selectMenu: {
+      ...field,
       slots: {
         content: `${glassPanel} ${glassEnter}`,
-      },
-      defaultVariants: {
-        variant: 'soft',
       },
     },
     inputMenu: {
+      ...field,
       slots: {
         content: `${glassPanel} ${glassEnter}`,
-      },
-      defaultVariants: {
-        variant: 'soft',
       },
     },
     tooltip: {
@@ -212,16 +186,8 @@ export default defineAppConfig({
           'wi-glass wi-glass--clear rounded-lg data-[state=delayed-open]:animate-[wi-glass-in_220ms_var(--wi-ease-spring)] data-[state=closed]:animate-[wi-glass-out_100ms_var(--wi-ease-standard)]',
       },
     },
-    modal: {
-      slots: {
-        content: 'wi-glass wi-glass--thick',
-      },
-    },
-    slideover: {
-      slots: {
-        content: 'wi-glass wi-glass--thick',
-      },
-    },
+    modal: { slots: glassWindow },
+    slideover: { slots: glassWindow },
     drawer: {
       slots: {
         content: 'wi-glass wi-glass--thick',

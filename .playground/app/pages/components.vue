@@ -2,9 +2,11 @@
 const name = ref('')
 const message = ref('')
 const choice = ref('Nuxt')
+const count = ref(3)
 const accepted = ref(true)
 const copy = ref(false)
 const notify = ref(true)
+const quiet = ref(false)
 const view = ref('list')
 </script>
 
@@ -48,6 +50,14 @@ const view = ref('list')
             <UFormField label="Example message">
               <UTextarea v-model="message" class="w-full" placeholder="Write a message..." />
             </UFormField>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <UFormField label="Example list">
+                <USelect v-model="choice" class="w-full" :items="['Nuxt', 'Vue', 'Nitro']" />
+              </UFormField>
+              <UFormField label="Example number">
+                <UInputNumber v-model="count" class="w-full" />
+              </UFormField>
+            </div>
           </div>
         </UCard>
       </div>
@@ -60,6 +70,7 @@ const view = ref('list')
             <UCheckbox v-model="accepted" label="Checked" />
             <UCheckbox v-model="copy" label="Unchecked" />
             <USwitch v-model="notify" label="Notifications" />
+            <USwitch v-model="quiet" label="Quiet hours" />
           </div>
           <div class="space-y-4">
             <URadioGroup
