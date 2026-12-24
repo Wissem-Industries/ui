@@ -26,6 +26,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - In a window whose content scrolls, the title and the buttons keep their space: the header lost up to a quarter of its height on a phone.
 - `WPageHeader` moves its actions under the text and `WSegmented` scrolls inside its own width when the screen is too narrow. Neither makes the page wider than a phone any more.
 - On a phone, messages appear above the action bar of the page (`WActionBar`). They covered its buttons for five seconds, and the next action could not be pressed. The bar keeps to the edge of the screen in a spaced list of blocks.
+- A link to a block of a page (`WSection`) brings it right under the navigation, no longer 96 px lower: the page and the block both kept that space.
 - Icons never come from an outside service, and those of the status screens travel with the scripts: an error page shows its icon even when the server no longer answers.
 
 ## [1.6.2] - 2026-12-23
